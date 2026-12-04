@@ -52,7 +52,8 @@ public final class App {
      */
     public static void main(String[] args) throws Exception {
         log.info("creating the database");
-        Database db = new Database("jdbc:sqlite:database.db");
+        String jdbcUrl = System.getenv().getOrDefault("DB_URL", "jdbc:sqlite:database.db" );
+        Database db = new Database(jdbcUrl);
         log.info("seeding the database if empty");
         db.seedIfEmpty();
 

@@ -5,7 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7381ac64-d9e8-46be-a955-421219e6bb24" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/ucn/disc/arqsist/library/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/ucn/disc/arqsist/library/App.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,61 +52,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.000000151014227" />
-      <entry key="S10" value="1.0005568690222297" />
-      <entry key="S30" value="1.2542202957008133" />
-      <entry key="S60" value="2.9916668593611826" />
-      <entry key="M2" value="8.418735532508716" />
-      <entry key="M5" value="29.736669566589374" />
-      <entry key="M10" value="67.49796971983328" />
-      <entry key="M15" value="100.94865086247309" />
-      <entry key="M30" value="178.03276511820113" />
-      <entry key="H1" value="282.54058068873877" />
-      <entry key="H2" value="449.8066983452085" />
-      <entry key="H4" value="742.9778215612351" />
-      <entry key="D1" value="2190.5504980934784" />
-      <entry key="W1" value="3227.478178111011" />
+      <entry key="MS100" value="1.5826001908897913" />
+      <entry key="MS500" value="3.7960890878916835" />
+      <entry key="S2" value="8.915808732321782" />
+      <entry key="S5" value="14.194330107749058" />
+      <entry key="S10" value="17.95765872992577" />
+      <entry key="S30" value="22.3690870740497" />
+      <entry key="S60" value="24.89272619193944" />
+      <entry key="M2" value="28.458520473310323" />
+      <entry key="M5" value="37.36585928840259" />
+      <entry key="M10" value="58.68684149208343" />
+      <entry key="M15" value="86.07476523332866" />
+      <entry key="M30" value="169.09273945558576" />
+      <entry key="H1" value="296.86920486574076" />
+      <entry key="H2" value="487.4458252926211" />
+      <entry key="H4" value="798.1033945589539" />
+      <entry key="D1" value="2286.543750084191" />
+      <entry key="W1" value="3353.5036870525237" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.351956842121808E-141" />
-      <entry key="S5" value="5.61523617075722E-57" />
-      <entry key="S10" value="7.807347496340769E-29" />
-      <entry key="S30" value="5.689380944151395E-10" />
-      <entry key="S60" value="3.2673456793095195E-5" />
-      <entry key="M2" value="0.008017866527806656" />
-      <entry key="M5" value="0.2317466518951834" />
-      <entry key="M10" value="0.884172078814182" />
-      <entry key="M15" value="1.5390505806560295" />
-      <entry key="M30" value="2.915426063627683" />
-      <entry key="H1" value="4.46451070374033" />
-      <entry key="H2" value="9.047739849650604" />
-      <entry key="H4" value="22.249283912371705" />
-      <entry key="D1" value="104.78542902263591" />
-      <entry key="W1" value="164.84979173340443" />
+      <entry key="MS100" value="1.741927055188206E-213" />
+      <entry key="MS500" value="2.8067646162355644E-43" />
+      <entry key="S2" value="2.301714736380737E-11" />
+      <entry key="S5" value="5.556746687624751E-5" />
+      <entry key="S10" value="0.0074543589178920865" />
+      <entry key="S30" value="0.19539442008577942" />
+      <entry key="S60" value="0.45427026211976146" />
+      <entry key="M2" value="0.878104409387094" />
+      <entry key="M5" value="2.0951526778583487" />
+      <entry key="M10" value="3.344482460640893" />
+      <entry key="M15" value="4.205948661078135" />
+      <entry key="M30" value="6.060850026590378" />
+      <entry key="H1" value="8.298970069681806" />
+      <entry key="H2" value="13.030025082962572" />
+      <entry key="H4" value="25.918189602820252" />
+      <entry key="D1" value="108.9948649729231" />
+      <entry key="W1" value="170.4470059501777" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.4601540555002326E-6" />
-      <entry key="MS500" value="0.09163229732432555" />
-      <entry key="S2" value="0.5501893046830686" />
-      <entry key="S5" value="0.7874172789685574" />
-      <entry key="S10" value="0.8879216986252987" />
-      <entry key="S30" value="1.215107337146757" />
-      <entry key="S60" value="2.9717392991531373" />
-      <entry key="M2" value="8.416151363881612" />
-      <entry key="M5" value="29.960919927168383" />
-      <entry key="M10" value="68.37466479360992" />
-      <entry key="M15" value="102.48072729058984" />
-      <entry key="M30" value="180.94276477500034" />
-      <entry key="H1" value="287.00092257255767" />
-      <entry key="H2" value="458.85000866416834" />
-      <entry key="H4" value="765.2219302022376" />
-      <entry key="D1" value="2295.3320997395845" />
-      <entry key="W1" value="3392.3271096607878" />
+      <entry key="MS100" value="1.529851264980712" />
+      <entry key="MS500" value="3.7650069466641893" />
+      <entry key="S2" value="8.890810219465132" />
+      <entry key="S5" value="14.177488088012357" />
+      <entry key="S10" value="17.95107957821166" />
+      <entry key="S30" value="22.53583920122359" />
+      <entry key="S60" value="25.306008732923452" />
+      <entry key="M2" value="29.281827739287515" />
+      <entry key="M5" value="39.402788041942344" />
+      <entry key="M10" value="61.98008187618685" />
+      <entry key="M15" value="90.23586376387946" />
+      <entry key="M30" value="175.1217468637059" />
+      <entry key="H1" value="305.1479193014865" />
+      <entry key="H2" value="500.4626607848082" />
+      <entry key="H4" value="824.0118914308871" />
+      <entry key="D1" value="2395.533981743406" />
+      <entry key="W1" value="3523.949709722772" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -115,44 +118,44 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "Application.library.executor": "Run",
-    "Gradle.AccruedFeeTest.executor": "Run",
-    "Gradle.Build libreria.executor": "Run",
-    "Gradle.DatabaseSeedTest.executor": "Run",
-    "Gradle.DueDateDuplicationTest.executor": "Run",
-    "Gradle.TransactionBugTest.executor": "Run",
-    "Gradle.library [:cl.ucn.disc.arqsist.library.App.main()].executor": "Run",
-    "Gradle.library [artifactTransforms].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/axel0/OneDrive/Escritorio/libreria",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/axel0/OneDrive/Escritorio/libreria/src/main/proto/src/Main.java",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;Application.library.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AccruedFeeTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build libreria.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.DatabaseSeedTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.DueDateDuplicationTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TransactionBugTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.library [:cl.ucn.disc.arqsist.library.App.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.library [artifactTransforms].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/axel0/OneDrive/Escritorio/libreria&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/axel0/OneDrive/Escritorio/libreria/src/main/proto/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="Gradle.DatabaseSeedTest">
+}</component>
+  <component name="RunManager" selected="Application.library">
     <configuration name="library" type="Application" factoryName="Application" temporary="true">
       <option name="ALTERNATIVE_JRE_PATH" value="openjdk-26" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -275,100 +278,13 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="library" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="library" />
-      <option name="filePath" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
-      <module name="library" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="Tox" factoryName="Tox">
-      <module name="library" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <option name="RUN_TOOL" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="tests" factoryName="Autodetect">
-      <module name="library" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <option name="RUN_TOOL" value="" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;&quot;" />
-      <option name="_new_targetType" value="&quot;PATH&quot;" />
-      <method v="2" />
-    </configuration>
-    <configuration default="true" type="tests" factoryName="Doctests">
-      <module name="library" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="" />
-      <option name="CLASS_NAME" value="" />
-      <option name="METHOD_NAME" value="" />
-      <option name="FOLDER_NAME" value="" />
-      <option name="TEST_TYPE" value="TEST_SCRIPT" />
-      <option name="PATTERN" value="" />
-      <option name="USE_PATTERN" value="false" />
-      <method v="2" />
-    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.library" />
         <item itemvalue="Gradle.DatabaseSeedTest" />
         <item itemvalue="Gradle.TransactionBugTest" />
         <item itemvalue="Gradle.DueDateDuplicationTest" />
         <item itemvalue="Gradle.AccruedFeeTest" />
-        <item itemvalue="Application.library" />
       </list>
     </recent_temporary>
   </component>
