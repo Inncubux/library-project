@@ -133,7 +133,7 @@ $(document).ready(function() {
         widgets: ['zebra']
     });
 
-    var data = {"OkPercent": 87.98498122653316, "KoPercent": 12.015018773466833};
+    var data = {"OkPercent": 100.0, "KoPercent": 0.0};
     var dataset = [
         {
             "label" : "FAIL",
@@ -173,7 +173,7 @@ $(document).ready(function() {
     });
 
     // Creates APDEX table
-    createTable($("#apdexTable"), {"supportsControllersDiscrimination": true, "overall": {"data": [0.409261576971214, 500, 1500, "Total"], "isController": false}, "titles": ["Apdex", "T (Toleration threshold)", "F (Frustration threshold)", "Label"], "items": [{"data": [0.0, 500, 1500, "GET /books"], "isController": false}, {"data": [0.7969543147208121, 500, 1500, "GET /members"], "isController": false}, {"data": [0.0, 500, 1500, "GET /loans/overdue"], "isController": false}, {"data": [0.8585858585858586, 500, 1500, "GET /books/{id}"], "isController": false}]}, function(index, item){
+    createTable($("#apdexTable"), {"supportsControllersDiscrimination": true, "overall": {"data": [0.4995773457311919, 500, 1500, "Total"], "isController": false}, "titles": ["Apdex", "T (Toleration threshold)", "F (Frustration threshold)", "Label"], "items": [{"data": [0.006666666666666667, 500, 1500, "GET /books"], "isController": false}, {"data": [0.9966101694915255, 500, 1500, "GET /members"], "isController": false}, {"data": [0.0, 500, 1500, "GET /loans/overdue"], "isController": false}, {"data": [1.0, 500, 1500, "GET /books/{id}"], "isController": false}]}, function(index, item){
         switch(index){
             case 0:
                 item = item.toFixed(3);
@@ -187,7 +187,7 @@ $(document).ready(function() {
     }, [[0, 0]], 3);
 
     // Create statistics table
-    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 799, 96, 12.015018773466833, 11168.987484355443, 0, 47656, 493.0, 44347.0, 45414.0, 46769.0, 8.381236101204212, 200.64556874265725, 1.0766035080036085], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET /books", 208, 41, 19.71153846153846, 5246.615384615382, 1, 10644, 6094.5, 7994.2, 8402.3, 9324.039999999999, 3.3346693386773545, 218.85004383767534, 0.38173221442885774], "isController": false}, {"data": ["GET /members", 197, 19, 9.644670050761421, 344.64974619289353, 1, 1198, 351.0, 584.2, 739.3999999999999, 1130.3800000000008, 3.2709582081126403, 23.859876617837514, 0.4271599531771465], "isController": false}, {"data": ["GET /loans/overdue", 196, 8, 4.081632653061225, 39607.13265306121, 1, 47656, 42766.0, 46286.2, 46732.7, 47228.23, 2.0575483681331947, 41.279072056183665, 0.2968059448451065], "isController": false}, {"data": ["GET /books/{id}", 198, 28, 14.141414141414142, 9.247474747474744, 0, 79, 3.0, 20.19999999999999, 42.599999999999795, 68.1099999999999, 3.3165273613507313, 1.8083442645433074, 0.4158090944875295], "isController": false}]}, function(index, item){
+    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 1183, 0, 0.0, 6120.34742180896, 0, 25146, 1304.0, 22165.0, 23039.399999999998, 24129.16, 15.815508021390375, 438.4046650442848, 2.3072464070855614], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET /books", 300, 0, 0.0, 3396.4266666666676, 1245, 6335, 3341.5, 4792.1, 5248.349999999999, 6263.700000000001, 4.605323754259924, 373.53942876715485, 0.6566184259003408], "isController": false}, {"data": ["GET /members", 295, 0, 0.0, 204.29830508474564, 25, 513, 182.0, 361.00000000000017, 406.2, 492.48000000000025, 5.013170192879598, 39.09685269564109, 0.7245597544396295], "isController": false}, {"data": ["GET /loans/overdue", 293, 0, 0.0, 21023.96928327644, 15088, 25146, 21540.0, 23657.800000000003, 24081.4, 24765.5, 3.988565205554043, 82.98864284134224, 0.5998428141165261], "isController": false}, {"data": ["GET /books/{id}", 295, 0, 0.0, 3.9050847457627116, 0, 29, 3.0, 9.0, 11.0, 17.160000000000082, 5.046876069253405, 1.0703393649917883, 0.7374841215869432], "isController": false}]}, function(index, item){
         switch(index){
             // Errors pct
             case 3:
@@ -217,7 +217,7 @@ $(document).ready(function() {
     }, [[0, 0]], 0, summaryTableHeader);
 
     // Create error table
-    createTable($("#errorsTable"), {"supportsControllersDiscrimination": false, "titles": ["Type of error", "Number of errors", "% in errors", "% in all samples"], "items": [{"data": ["Non HTTP response code: org.apache.http.conn.HttpHostConnectException/Non HTTP response message: Connect to localhost:7070 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: connect", 96, 100.0, 12.015018773466833], "isController": false}]}, function(index, item){
+    createTable($("#errorsTable"), {"supportsControllersDiscrimination": false, "titles": ["Type of error", "Number of errors", "% in errors", "% in all samples"], "items": []}, function(index, item){
         switch(index){
             case 2:
             case 3:
@@ -228,7 +228,7 @@ $(document).ready(function() {
     }, [[1, 1]]);
 
         // Create top5 errors by sampler
-    createTable($("#top5ErrorsBySamplerTable"), {"supportsControllersDiscrimination": false, "overall": {"data": ["Total", 799, 96, "Non HTTP response code: org.apache.http.conn.HttpHostConnectException/Non HTTP response message: Connect to localhost:7070 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: connect", 96, "", "", "", "", "", "", "", ""], "isController": false}, "titles": ["Sample", "#Samples", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors"], "items": [{"data": ["GET /books", 208, 41, "Non HTTP response code: org.apache.http.conn.HttpHostConnectException/Non HTTP response message: Connect to localhost:7070 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: connect", 41, "", "", "", "", "", "", "", ""], "isController": false}, {"data": ["GET /members", 197, 19, "Non HTTP response code: org.apache.http.conn.HttpHostConnectException/Non HTTP response message: Connect to localhost:7070 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: connect", 19, "", "", "", "", "", "", "", ""], "isController": false}, {"data": ["GET /loans/overdue", 196, 8, "Non HTTP response code: org.apache.http.conn.HttpHostConnectException/Non HTTP response message: Connect to localhost:7070 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: connect", 8, "", "", "", "", "", "", "", ""], "isController": false}, {"data": ["GET /books/{id}", 198, 28, "Non HTTP response code: org.apache.http.conn.HttpHostConnectException/Non HTTP response message: Connect to localhost:7070 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: connect", 28, "", "", "", "", "", "", "", ""], "isController": false}]}, function(index, item){
+    createTable($("#top5ErrorsBySamplerTable"), {"supportsControllersDiscrimination": false, "overall": {"data": ["Total", 1183, 0, "", "", "", "", "", "", "", "", "", ""], "isController": false}, "titles": ["Sample", "#Samples", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors", "Error", "#Errors"], "items": [{"data": [], "isController": false}, {"data": [], "isController": false}, {"data": [], "isController": false}, {"data": [], "isController": false}]}, function(index, item){
         return item;
     }, [[0, 0]], 0);
 
