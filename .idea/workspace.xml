@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7381ac64-d9e8-46be-a955-421219e6bb24" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/docs/bench/library.jmx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -49,61 +50,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0208167380953208" />
-      <entry key="MS500" value="1.9056477822122555" />
-      <entry key="S2" value="3.3890027589975658" />
-      <entry key="S5" value="4.163267861426969" />
-      <entry key="S10" value="4.536270648866934" />
-      <entry key="S30" value="4.833613514441417" />
-      <entry key="S60" value="4.946882384274393" />
-      <entry key="M2" value="7.104569746186305" />
-      <entry key="M5" value="35.78391124813883" />
-      <entry key="M10" value="87.64246279566801" />
-      <entry key="M15" value="129.41118016041455" />
-      <entry key="M30" value="230.85506795808598" />
-      <entry key="H1" value="379.79146451067015" />
-      <entry key="H2" value="591.8360842220944" />
-      <entry key="H4" value="919.4280136180788" />
-      <entry key="D1" value="2443.3753162460407" />
-      <entry key="W1" value="3534.2258854710403" />
+      <entry key="MS100" value="1.0069471760154554" />
+      <entry key="MS500" value="2.296607598177444" />
+      <entry key="S2" value="5.029292477480503" />
+      <entry key="S5" value="6.109970465273807" />
+      <entry key="S10" value="6.5899152431328964" />
+      <entry key="S30" value="9.36516415295364" />
+      <entry key="S60" value="15.223539921418174" />
+      <entry key="M2" value="28.002208265323144" />
+      <entry key="M5" value="58.448566137366456" />
+      <entry key="M10" value="94.10274178159837" />
+      <entry key="M15" value="128.7776650479932" />
+      <entry key="M30" value="228.47868913557917" />
+      <entry key="H1" value="389.5639469247683" />
+      <entry key="H2" value="620.5852920674889" />
+      <entry key="H4" value="965.4344231975111" />
+      <entry key="D1" value="2525.7480019459585" />
+      <entry key="W1" value="3640.090604852655" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="5.6861486563069376E-251" />
-      <entry key="S5" value="7.978610860352594E-101" />
-      <entry key="S10" value="8.932307014666385E-51" />
-      <entry key="S30" value="2.0753751139284362E-17" />
-      <entry key="S60" value="4.681731804133041E-9" />
-      <entry key="M2" value="8.91440312625886E-5" />
-      <entry key="M5" value="0.05294611773988109" />
-      <entry key="M10" value="0.5316650904229643" />
-      <entry key="M15" value="1.2342508894173676" />
-      <entry key="M30" value="3.2832449011676115" />
-      <entry key="H1" value="6.1081412105077275" />
-      <entry key="H2" value="11.178606968058999" />
-      <entry key="H4" value="24.00633599276095" />
-      <entry key="D1" value="107.61172025163779" />
-      <entry key="W1" value="170.13631608442526" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.7346758795037876E-191" />
+      <entry key="S10" value="4.164944032660846E-96" />
+      <entry key="S30" value="1.6093300255576598E-32" />
+      <entry key="S60" value="1.3037093670421935E-16" />
+      <entry key="M2" value="1.4875768020219442E-8" />
+      <entry key="M5" value="0.001632258624552659" />
+      <entry key="M10" value="0.0933502683157462" />
+      <entry key="M15" value="0.3870095950205191" />
+      <entry key="M30" value="1.8384948612008127" />
+      <entry key="H1" value="4.5707623313630625" />
+      <entry key="H2" value="9.670022228300533" />
+      <entry key="H4" value="22.327791753063924" />
+      <entry key="D1" value="106.31949115803312" />
+      <entry key="W1" value="169.84293985840551" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9854830151588833" />
-      <entry key="MS500" value="1.8868957709158387" />
-      <entry key="S2" value="3.372194268780563" />
-      <entry key="S5" value="4.150472800823289" />
-      <entry key="S10" value="4.528043991708555" />
-      <entry key="S30" value="4.83034234607763" />
-      <entry key="S60" value="4.945166972649193" />
-      <entry key="M2" value="7.103632433913906" />
-      <entry key="M5" value="35.83423328901457" />
-      <entry key="M10" value="88.16483139151845" />
-      <entry key="M15" value="130.63127625028292" />
-      <entry key="M30" value="234.12041339701187" />
-      <entry key="H1" value="385.88432441725627" />
-      <entry key="H2" value="603.0031757965758" />
-      <entry key="H4" value="943.4252683608779" />
-      <entry key="D1" value="2550.9824442187896" />
-      <entry key="W1" value="3704.3612175176763" />
+      <entry key="MS100" value="0.9590700307030677" />
+      <entry key="MS500" value="2.2661948617423695" />
+      <entry key="S2" value="5.010931339738461" />
+      <entry key="S5" value="6.1009479485073745" />
+      <entry key="S10" value="6.585036210275708" />
+      <entry key="S30" value="9.362882764927994" />
+      <entry key="S60" value="15.221668186015826" />
+      <entry key="M2" value="28.00029904313371" />
+      <entry key="M5" value="58.448344786389946" />
+      <entry key="M10" value="94.1931921670941" />
+      <entry key="M15" value="129.1592772787351" />
+      <entry key="M30" value="230.3066150316953" />
+      <entry key="H1" value="394.1229825597712" />
+      <entry key="H2" value="630.2452022047761" />
+      <entry key="H4" value="987.7536920334771" />
+      <entry key="D1" value="2632.0629430181293" />
+      <entry key="W1" value="3809.9325605153463" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -152,6 +153,11 @@
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\axel0\OneDrive\Escritorio\libreria\docs\bench" />
+    </key>
+  </component>
   <component name="RunManager" selected="Application.library">
     <configuration name="library" type="Application" factoryName="Application" temporary="true">
       <option name="ALTERNATIVE_JRE_PATH" value="openjdk-26" />
