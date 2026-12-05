@@ -56,29 +56,69 @@ El dataset de pruebas (`database-bench.db`) y el archivo de identificadores (`do
 En el Baseline se verifica que Javalin 7.2.3 ya aplica compresión GZIP por defecto (entregando 82,888 bytes en lugar de ~1 MB sin comprimir), por lo que el Error #21 no aplica y se descarta la compresión. En cambio, devolver los 10,000 libros sin paginar (Error #20) eleva la latencia `p95` en JMeter a **5,190.55 ms** en concurrencia 50. Se elige **Paginación** (Sección 3.2) por ser la causa raíz del cuello de botella.
 
 ## 6. Technique and configuration
-*(Pendiente de completar tras implementar Paginación).*
+Se implementó **Paginación basada en offset/limit** sobre el endpoint `GET /books`:
+
+- **Wrapper genérico (`Page<T>`):** Record inmutable que encapsula `items`, `page` (1-based), `size`, `total` y `totalPages`.
+- **Acceso a datos (`BookDao`):** Se añadieron `listPage(int page, int size)` mediante `QueryBuilder` de ORMLite (`orderBy("id", true).offset((page - 1) * size).limit(size)`) y `count()` (`countOf()`), evitando cargar y serializar los 10,000 registros en memoria JVM por cada petición.
+- **Lógica y validación (`BookService`):** Valores por defecto `page = 1` y `size = 20`, con límite máximo `MAX_SIZE = 100`. Parámetros fuera de rango (`page < 1`, `size < 1` o `size > 100`) lanzan `IllegalArgumentException`.
+- **Controlador REST (`BookController`) y Frontend (`app.js`):** `GET /books` parsea `page` y `size` y responde HTTP `400 Bad Request` ante valores inválidos. El cliente web en `app.js` consume `res.items` y `res.total`.
+- **Pruebas (`BookPaginationTest`):** Validan la paginación por defecto, última página parcial y rechazo con HTTP `400` ante entradas inválidas.
 
 ## 7. After results
-*(Pendiente de completar tras medir el After).*
+
+### JMeter (`GET /books`, paginado por defecto `page=1&size=20`) — Mediana (Mín – Máx)
+
+| Concurrency | RPS (mediana) | RPS (mín – máx) | p50 (ms) | p95 (ms) | p99 (ms) | Avg Bytes | Error % |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 7.48 | 3.13 – 7.58 | 2 | 3 | 3 | 473 | 0.00% |
+| 10 | 5.47 | 5.44 – 5.86 | 4.2 | 6 | 27 | 473 | 0.00% |
+| 50 | 5.45 | 5.16 – 5.61 | 40 | 44.65 | 71.91 | 473 | 0.00% |
+| 100 | 5.02 | 4.44 – 5.52 | 102.8 | 123.85 | 162.36 | 473 | 0.00% |
+
+### Apache Bench (`ab -k -n 2000 /books`) — Mediana
+
+| Concurrency | RPS (mediana) | p50 (ms) | p95 (ms) | Document Length (bytes) | Failed requests |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 1503.53 | 1 | 1 | 340 | 0 |
+| 10 | 3850.08 | 2 | 5 | 340 | 0 |
+| 50 | 3667.32 | 12 | 26 | 340 | 0 |
+| 100 | 2461.48 | 30 | 108 | 340 | 0 |
 
 ## 8. Comparison
 
-| Concurrency | Baseline RPS | After RPS | Baseline p95 (ms) | After p95 (ms) | Baseline bytes | After bytes |
+### JMeter (`GET /books`) — Baseline vs After
+
+| Concurrency | Baseline RPS | After RPS | Baseline p95 (ms) | After p95 (ms) | Reducción p95 | Baseline bytes | After bytes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 4.5 | 7.48 (+66.2%) | 69 | 3 | -95.7% | 83057 | 473 (-99.4%) |
+| 10 | 2.77 | 5.47 (+97.5%) | 955.65 | 6 | -99.4% | 83057 | 473 (-99.4%) |
+| **50** | **2.48** | **5.45 (+119.8%)** | **5190.55** | **44.65** | **-99.1%** | **83057** | **473 (-99.4%)** |
+| 100 | 3.25 | 5.02 (+54.5%) | 7200.6 | 123.85 | -98.3% | 83057 | 473 (-99.4%) |
+
+### Apache Bench (`GET /books`) — Baseline vs After
+
+| Concurrency | Baseline RPS | After RPS | Mejora RPS | Baseline p95 (ms) | After p95 (ms) | Reducción p95 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | | | | | | |
-| 10 | | | | | | |
-| 50 | | | | | | |
-| 100 | | | | | | |
+| 1 | 31.53 | 1503.53 | +4,668% (47.7x) | 46 | 1 | -97.8% |
+| 10 | 31.34 | 3850.08 | +12,185% (122.8x) | 466 | 5 | -98.9% |
+| **50** | **24.64** | **3667.32** | **+14,784% (148.8x)** | **2763** | **26** | **-99.1%** |
+| 100 | 21.14 | 2461.48 | +11,544% (116.4x) | 6526 | 108 | -98.3% |
 
-## 9. Threats to validity
-- **Ejecución en una sola máquina:** El cliente (JMeter/`ab`) y el servidor Javalin compiten por los mismos núcleos de CPU y memoria RAM; por tanto, las comparaciones son válidas de forma relativa y no absoluta.
-- **Caché de páginas del SO sobre SQLite:** Las lecturas repetidas sobre `database-bench.db` aprovechan la caché del sistema operativo, reduciendo la latencia de disco frente a un escenario frío.
-- **Gestión de conexiones Keep-Alive en `ab` bajo Windows:** A partir de concurrencia 50, `ab` registra `Keep-Alive requests: 0` por gestión de sockets locales en Windows, mientras que JMeter mantiene conexiones persistentes mediante HttpClient4.
+### Visualización de Latencia `p95` (JMeter `GET /books`, ms — menor es mejor)
 
-## 10. Conclusion
-*(Pendiente de completar tras medir el After).*
+```text
+Concurrencia 1
+  Baseline [69.00 ms]   |#
+  After    [3.00 ms]    |
 
-## Appendix: raw evidence
-- Evidencia cruda Baseline: `docs/bench/baseline/`
-- Plan de pruebas JMeter y CSV de IDs: `docs/bench/library.jmx`, `docs/bench/book-ids.csv`
-- Evidencia cruda After: `docs/bench/after/`
+Concurrencia 10
+  Baseline [955.65 ms]  |#######
+  After    [6.00 ms]    |
+
+Concurrencia 50 (Objetivo)
+  Baseline [5190.55 ms] |####################################
+  After    [44.65 ms]   |
+
+Concurrencia 100
+  Baseline [7200.60 ms] |##################################################
+  After    [123.85 ms]  |#
