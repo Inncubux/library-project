@@ -52,8 +52,8 @@ controller ──▶ service ──▶ dao ──▶ model (persisted via ORMLit
 |------------|-----------------|--------------------------------------------------------|
 | Controller | `...controller` | HTTP routes, JSON (de)serialization, status codes      |
 | Service    | `...service`    | Business rules (checkout, returns, fees, reservations) |
-| DAO        | `...dao`        | ORMLite CRUD wrappers                                  |
-| Model      | `...model`      | Domain entities mapped to SQLite tables                |
+| DAO        | `...dao`        | ORMLite CRUD & paginated query wrappers                                   |
+| Model      | `...model`      | Domain entities & pagination DTO (`Page<T>`)                |
 | Database   | `...db`         | Connection source, table creation, seed data           |
 
 Wiring is done manually in `App.main`: DAOs → services → controllers, then each controller registers its own routes on a
@@ -65,14 +65,18 @@ shared `Javalin` instance. Static files in `src/main/resources/public` are serve
 ```
 src/main/java/cl/ucn/disc/arqsist/library/
 ├── App.java                      # entry point & manual DI wiring
+├── bench/BenchmarkSeed.java      # reproducible 10k-book dataset generator
 ├── controller/                   # Javalin route handlers
-├── service/                      # business logic
-├── dao/                          # ORMLite DAO wrappers
+├── service/                      # business logic & pagination validation
+├── dao/                          # ORMLite DAO & OFFSET/LIMIT wrappers
 ├── db/Database.java              # connection, tables, seeding
-└── model/                        # Book, Member, Loan, Reservation
+└── model/                        # Book, Member, Loan, Reservation, Page<T>
 src/main/resources/public/        # static frontend (index.html, app.js)
-src/test/java/...                 # JUnit 5 tests
-docs/class-diagram.puml           # PlantUML class diagram
+src/test/java/...                 # JUnit 5 tests (including BookPaginationTest)
+docs/
+├── class-diagram.puml            # PlantUML class diagram
+├── benchmark-stage-4.md          # Stage 4 REST API performance report
+└── bench/                        # JMeter test plan, CSV IDs, baseline & after runs
 ```
 
 ## Domain
@@ -81,12 +85,14 @@ docs/class-diagram.puml           # PlantUML class diagram
 - **Member** — `name`, `email`.
 - **Loan** — links a member to a book with `loanDate`, `dueDate`, `returnDate`, `returned`, `overdueFee`.
 - **Reservation** — links a member to a book with `reservedAt`, `fulfilled`.
+- **Page\<T\>** — generic pagination envelope with `items`, `page`, `size`, `total`, `totalPages`.
 
 ### Business rules:
 
 - Checkout decrements `availableCopies` and sets a due date.
 - Returning a loan increments `availableCopies`; overdue returns accrue a fee of 1.0 per day past due.
 - A reservation can later be *fulfilled*, turning it into a loan.
+- Book listing defaults to `page=1` and `size=20` (max `100`); out-of-range parameters return HTTP `400 Bad Request`.
 
 ## Run
 
@@ -103,7 +109,7 @@ and members.
 
 | Method | Path                         | Description                                     |
 |--------|------------------------------|-------------------------------------------------|
-| GET    | `/books`                     | List all books                                  |
+| GET    | `/books`                     | List books paginated (`?page=1&size=20`, max `size=100`)                    |
 | POST   | `/books`                     | Add a book `{title, author, isbn, totalCopies}` |
 | GET    | `/books/{id}`                | Get one book                                    |
 | GET    | `/members`                   | List all members                                |
