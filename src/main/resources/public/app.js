@@ -6,8 +6,7 @@ const esc = (s) => (s ?? '').toString().replace(/[&<>"]/g, (c) => (
 ));
 
 const now = new Date();
-const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-$
-{String(now.getDate()).padStart(2, '0')}`;
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 const isOverdue = (l) => !l.returned && l.dueDate < today;
 
 class Api {
@@ -33,6 +32,7 @@ class LibraryApp {
 
     constructor() {
         this.books = [];
+        this.totalBooks = 0;
         this.members = [];
         this.loans = [];
         this.reservations = [];
@@ -114,7 +114,9 @@ class LibraryApp {
     }
 
     async loadBooks() {
-        this.books = await Api.get('/books');
+        const res = await Api.get('/books?page=1&size=20');
+        this.books = res.items ?? [];
+        this.totalBooks = res.total ?? this.books.length;
         document.getElementById('books-body').innerHTML = this.books.length
             ? this.books.map((b) => `
                 <tr>
@@ -124,8 +126,8 @@ class LibraryApp {
                     <td><span class="tag is-light">${esc(b.isbn)}</span></td>
                     <td>${b.totalCopies}</td>
                     <td>${b.availableCopies === 0
-                        ? '<span class="tag is-danger is-light">Out of stock</span>'
-                        : b.availableCopies}</td>
+                ? '<span class="tag is-danger is-light">Out of stock</span>'
+                : b.availableCopies}</td>
                 </tr>`).join('')
             : this.emptyRow(6, 'No books yet. Add one above.');
         this.updateStats();
@@ -154,13 +156,13 @@ class LibraryApp {
                     <td>${esc(l.member?.name)}</td>
                     <td>${esc(l.dueDate)}</td>
                     <td>${l.returned
-                        ? '<span class="tag is-success is-light">Returned</span>'
-                        : isOverdue(1)
-                            ? '<span class="tag is-danger is-light">Overdue</span>'
-                            : '<span class="tag is-warning is-light">On loan</span>'}</td>
+                ? '<span class="tag is-success is-light">Returned</span>'
+                : isOverdue(l)
+                    ? '<span class="tag is-danger is-light">Overdue</span>'
+                    : '<span class="tag is-warning is-light">On loan</span>'}</td>
                     <td>${l.overdueFee > 0
-                        ? `<span class="has-text-danger has-text-weight-semibold">$${l.overdueFee.toFixed(2)}</span>`
-                        : '<span class="has-text-grey">$0.00</span>'}</td>
+                ? `<span class="has-text-danger has-text-weight-semibold">$${l.overdueFee.toFixed(2)}</span>`
+                : '<span class="has-text-grey">$0.00</span>'}</td>
                     <td>${l.returned ? '' : `<button class="button is-small is-success is-light" data-action="return" data-id="${l.id}"><span class="icon is-small"><i class="fas fa-check"></i></span><span>Return</span></button>`}</td>
                 </tr>`).join('')
             : this.emptyRow(7, 'No loans yet.');
@@ -177,8 +179,8 @@ class LibraryApp {
                     <td>${esc(r.member?.name)}</td>
                     <td>${esc(r.reservedAt)}</td>
                     <td>${r.fulfilled
-                        ? '<span class="tag is-success is-light">Fulfilled</span>'
-                        : '<span class="tag is-info is-light">Pending</span>'}</td>
+                ? '<span class="tag is-success is-light">Fulfilled</span>'
+                : '<span class="tag is-info is-light">Pending</span>'}</td>
                     <td>${r.fulfilled ? '' : `<button class="button is-small is-success is-light" data-action="fulfill" data-id="${r.id}"><span class="icon is-small"><i class="fas fa-check"></i></span><span>Fulfill</span></button>`}</td>
                 </tr>`).join('')
             : this.emptyRow(6, 'No reservations yet.');
@@ -196,10 +198,10 @@ class LibraryApp {
     }
 
     updateStats() {
-        document.getElementById('stat-books').textContent = this.books.length;
+        document.getElementById('stat-books').textContent = this.totalBooks;
         document.getElementById('stat-members').textContent = this.members.length;
         document.getElementById('stat-loans').textContent = this.loans.filter((l) => !l.returned).length;
-        document.getElementById('stat-overdue').textContent = this.loans.filter((l) => isOverdue(1)).length;
+        document.getElementById('stat-overdue').textContent = this.loans.filter((l) => isOverdue(l)).length;
     }
 
     emptyRow(colspan, message) {
