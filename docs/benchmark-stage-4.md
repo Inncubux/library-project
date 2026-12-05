@@ -122,3 +122,19 @@ Concurrencia 50 (Objetivo)
 Concurrencia 100
   Baseline [7200.60 ms] |##################################################
   After    [123.85 ms]  |#
+## Appendix B: Declaración de Uso de IA (Código y Pruebas)
+
+Se empleó asistencia de inteligencia artificial exclusivamente para acelerar la escritura, refactorización y verificación de los siguientes artefactos de código en el repositorio:
+
+| Archivo / Componente | Acción | Descripción de la modificación |
+| :--- | :--- | :--- |
+| `src/main/java/.../bench/BenchmarkSeed.java` | Creación | Generación del script transaccional SQLite (`./gradlew seedBench`) para poblar 10,000 libros, 1,000 miembros, 5,000 préstamos y 1,000 reservas, además de exportar `docs/bench/book-ids.csv`. |
+| `src/main/java/.../model/Page.java` | Creación | Implementación del `record` genérico inmutable `Page<T>` con metadatos de paginación (`items`, `page`, `size`, `total`, `totalPages`). |
+| `src/main/java/.../dao/BookDao.java` | Modificación | Incorporación de consultas paginadas mediante `QueryBuilder` de ORMLite (`listPage` con `offset`/`limit` y `count` con `countOf()`). |
+| `src/main/java/.../service/BookService.java` | Modificación | Implementación de la lógica de paginación por defecto (`page=1`, `size=20`), límite máximo (`MAX_SIZE=100`) y validación de rangos (`IllegalArgumentException`). |
+| `src/main/java/.../controller/BookController.java` | Modificación | Parseo seguro de parámetros query (`page`, `size`) en `GET /books` y retorno de HTTP `400 Bad Request` ante entradas inválidas. |
+| `src/main/resources/public/app.js` | Modificación | Adaptación del cliente web (`loadBooks` y `updateStats`) para consumir la estructura paginada (`res.items` y `res.total`). |
+| `src/test/java/.../BookPaginationTest.java` | Creación | Suite de pruebas unitarias y de integración HTTP (`java.net.http.HttpClient`) verificando paginación por defecto, páginas parciales y manejo de errores HTTP `400`. |
+
+### Proceso de validación
+Todo el código generado o modificado fue revisado manualmente, compilado con Gradle 9.7.1 (`./gradlew installDist`) y validado mediante ejecución automatizada de pruebas (`./gradlew test`), garantizando cero regresiones funcionales antes de ejecutar los benchmarks comparativos.
