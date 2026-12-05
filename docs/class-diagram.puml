@@ -1,5 +1,5 @@
 @startuml
-' Library monolith — class diagram (Updated)
+' Library monolith — class diagram (Updated - Stage 4 Pagination)
 ' Layered: controller -> service -> dao -> model (persistence via ORMLite)
 
 skin rose
@@ -29,12 +29,17 @@ skinparam package<<grpc>> {
   BackgroundColor #E0F7FA
   BorderColor #00838F
 }
+skinparam package<<bench>> {
+  BackgroundColor #ECEFF1
+  BorderColor #546E7A
+}
 hide stereotype
 
 package "controller" <<controller>> {
   class BookController {
     - BookService service
     + register(JavalinConfig) : void
+    - {static} parseIntParam(Context, String, int) : int
   }
 
   class LoanController {
@@ -55,8 +60,12 @@ package "controller" <<controller>> {
 
 package "service" <<service>> {
   class BookService {
+    + {static} int DEFAULT_PAGE
+    + {static} int DEFAULT_SIZE
+    + {static} int MAX_SIZE
     - BookDao dao
-    + listAll() : List<Book>
+    + findAll() : List<Book>
+    + listPage(int, int) : Page<Book>
     + findById(int) : Book
     + create(Book) : Book
     + borrow(int) : void
@@ -118,6 +127,8 @@ package "dao" <<dao>> {
 
   class BookDao {
     + BookDao(ConnectionSource)
+    + listPage(int, int) : List<Book>
+    + count() : long
   }
 
   class MemberDao {
@@ -140,6 +151,15 @@ package "dao" <<dao>> {
 }
 
 package "model" <<model>> {
+  class "Page<T>" as Page <<record>> {
+    - List<T> items
+    - int page
+    - int size
+    - long total
+    - int totalPages
+    + {static} of(List<T>, int, int, long) : Page<T>
+  }
+
   class Book {
     - int id
     - String title
@@ -279,14 +299,21 @@ package "grpc" <<grpc>> {
   GeneratedNote .. MemberServiceBlockingStub
 }
 
+package "bench" <<bench>> {
+  class BenchmarkSeed {
+    + {static} main(String[]) : void
+  }
+}
+
 ' ----- controller -> service -----
 BookController "1" --> "1" BookService
 LoanController "1" --> "1" LoanService
 MemberController "1" --> "1" MemberService
 ReservationController "1" --> "1" ReservationService
 
-' ----- service -> dao & policy -----
+' ----- service -> dao, model & policy -----
 BookService "1" --> "1" BookDao
+BookService ..> Page
 LoanService "1" --> "1" LoanDao
 LoanService "1" --> "1" MemberDao
 LoanService "1" --> "1" BookService
@@ -307,6 +334,13 @@ BaseDao "1" ..> "1" Database
 Loan ..> LocalDatePersister
 Reservation ..> LocalDatePersister
 
+' ----- bench -> db & dao -----
+BenchmarkSeed ..> Database
+BenchmarkSeed ..> BookDao
+BenchmarkSeed ..> MemberDao
+BenchmarkSeed ..> LoanDao
+BenchmarkSeed ..> ReservationDao
+
 ' ----- grpc -----
 MemberGrpcService --|> MemberServiceImplBase
 MemberGrpcService "1" --> "1" MemberService
@@ -318,6 +352,7 @@ MemberClient ..> Member
 MemberClient ..> NotFoundException
 
 ' ----- model relationships -----
+Page "1" o-- "0..*" Book
 Loan "0..*" --> "1" Member
 Loan "0..*" --> "1" Book
 Reservation "0..*" --> "1" Member

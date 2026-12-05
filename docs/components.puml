@@ -8,14 +8,14 @@ ContainerDb(db, "SQLite Database", "SQLite, ORMLite", "Stores persistent data lo
 Container_Boundary(app, "Javalin Monolith Application") {
 
     Boundary(controllers, "Controllers Layer") {
-        Component(book_ctrl, "BookController", "Javalin Handler", "Manages book endpoints (/books).")
+        Component(book_ctrl, "BookController", "Javalin Handler", "Manages paginated book endpoints (/books?page&size).")
         Component(loan_ctrl, "LoanController", "Javalin Handler", "Manages loan endpoints (/loans).")
         Component(member_ctrl, "MemberController", "Javalin Handler", "Manages member endpoints (/members).")
         Component(res_ctrl, "ReservationController", "Javalin Handler", "Manages reservation endpoints (/reservations).")
     }
 
     Boundary(services, "Services Layer") {
-        Component(book_svc, "BookService", "Java Class", "Handles book inventory (borrow/return).")
+        Component(book_svc, "BookService", "Java Class", "Handles paginated book queries, validation, and inventory (borrow/return).")
         Component(loan_svc, "LoanService", "Java Class", "Handles checkout, returns, overdue calculations, and fees.")
         Component(member_svc, "MemberService", "Java Class", "Handles member registration and retrieval.")
         Component(res_svc, "ReservationService", "Java Class", "Handles reservations and fulfillment into loans.")
@@ -24,7 +24,7 @@ Container_Boundary(app, "Javalin Monolith Application") {
 
     Boundary(daos, "Data Access Layer (DAO)") {
         Component(base_dao, "BaseDao<T>", "ORMLite Generic DAO", "Provides CRUD and transaction management.")
-        Component(book_dao, "BookDao", "Java Class", "Persists Book entities.")
+        Component(book_dao, "BookDao", "Java Class", "Persists Book entities and executes OFFSET/LIMIT paginated queries.")
         Component(member_dao, "MemberDao", "Java Class", "Persists Member entities.")
         Component(loan_dao, "LoanDao", "Java Class", "Persists Loan entities.")
         Component(res_dao, "ReservationDao", "Java Class", "Persists Reservation entities.")
