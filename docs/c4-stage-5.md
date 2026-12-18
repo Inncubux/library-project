@@ -4,7 +4,7 @@
 
 ```plantuml
 @startuml
-!include [https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml](https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml)
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
 title C4 Level 1 — System Context: Project Library
 
@@ -19,7 +19,6 @@ Rel(operator, library, "Queries members via CLI")
 SHOW_LEGEND()
 @enduml
 ```
-
 Project Library manages books, members, loans, and reservations for two roles: the Librarian (using the browser interface) and the Operator/Developer (using the command-line client). The system has no external systems. `MemberClientApp` is part of the library system because it lives in the same repository, shares the domain model and protobuf contract, and is packaged in the same application image. SQLite is also part of the library system because it is an embedded local database file managed directly by the application rather than an independent external service.
 
 ---
@@ -28,7 +27,7 @@ Project Library manages books, members, loans, and reservations for two roles: t
 
 ```plantuml
 @startuml
-!include [https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml](https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml)
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
 title C4 Level 2 — Container: Project Library
 
@@ -74,7 +73,7 @@ Sharing one JVM and one SQLite database between the REST and gRPC servers simpli
 
 ```plantuml
 @startuml
-!include [https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml](https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml)
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
 title C4 Level 3 — Component: Library Server JVM
 
