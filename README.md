@@ -141,7 +141,71 @@ Start the app with `./gradlew run`. Then run the client in a second terminal:
 ./gradlew runClient --args="1 2"
 ```
 
+## Docker
 
+Docker runs the library server and the gRPC client without a local JDK or Gradle installation.
+
+### Run the system
+
+1. Build and start the server:
+
+```bash
+docker compose up -d --build
+```
+
+2. View the server logs:
+
+```bash
+docker compose logs -f library
+```
+
+3. Stop the server:
+
+```bash
+docker compose down
+```
+
+### Run the gRPC client
+
+The `member-client` service uses the `tools` profile. It does not start with `docker compose up`. Run it with:
+
+```bash
+docker compose run --rm member-client
+```
+
+Pass member IDs as arguments to query specific members:
+
+```bash
+docker compose run --rm member-client 1 2
+```
+
+### Data persistence
+
+The SQLite database is stored in the named volume `library-data`, mounted at `/data/database.db`. The data persists after `docker compose down`.
+
+To delete the volume and reset the database to seed data:
+
+```bash
+docker compose down -v
+```
+
+### Environment variables
+
+| Variable | Read by | Default | Meaning |
+| :--- | :--- | :--- | :--- |
+| `DB_PATH` | `App` | `database.db` | Path of the SQLite file. |
+| `GRPC_BIND_HOST` | `App` | `127.0.0.1` | Address that the gRPC server binds to. |
+| `GRPC_TARGET_HOST` | `MemberClientApp` | `127.0.0.1` | Host name of the gRPC server to call. |
+
+In Docker, the image sets `DB_PATH=/data/database.db` and `GRPC_BIND_HOST=0.0.0.0`. Compose sets `GRPC_TARGET_HOST=library` for `member-client`.
+
+### Image size
+
+The image `library:stage5` has a content size of **157 MB** and a disk usage of **543 MB** in Docker Desktop (`docker image ls library:stage5`).
+
+### Security limits
+
+The system has no TLS and no authentication. Compose binds the gRPC port (`50051`) to the host loopback interface (`127.0.0.1:50051:50051`). Do not expose this port to untrusted networks.
 ### Notes & examples
 
 All responses are JSON. `POST` bodies are JSON; loan/reservation creation passes the IDs as query parameters instead of
